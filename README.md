@@ -1,6 +1,7 @@
 # Blue-Green-Deployment-
 Blue-Green Deployment for two microservices (`user-service` and `product-service`) using AWS. 
-This document provides a complete overview of implementing Blue-Green Deployment for two microservices (`user-service` and `product-service`) using AWS. It covers all steps and services used including GitHub, EC2 (for Docker), Elastic Container Registry (ECR), Elastic Container Service (ECS), Application Load Balancer (ALB), CodePipeline, CodeBuild, and supporting configuration files.
+This document covers all steps and services used including GitHub, EC2 (for Docker), Elastic Container Registry (ECR), Elastic Container Service (ECS), Application Load Balancer (ALB), CodePipeline, CodeBuild, and supporting configuration files.
+
 AWS Services Used
 
 1. GitHub
@@ -39,17 +40,29 @@ o	elasticloadbalancing:DeregisterTargets, elasticloadbalancing:RegisterTargets
 Folder Structure
 
 BlueGreenDeployment/
+
  |── user-service/
+ 
 │   ── app.py
+
 │   ── Dockerfile
+
 │   ── requirements.txt
+
 │   ── buildspec.yml
+
 │   ── ecs-task-def.json
+
 │   ── appspec.yaml
+
 ├── product-service/
+
 ├── .github/workflows/
+
 ├── jenkins-pipeline.groovy
+
 ├── .gitignore
+
 └── README.md
 
 Blue Green Deployment Steps
@@ -144,16 +157,28 @@ ________________________________________
 •	Task stuck in provisioning → Check VPC/Subnet/Security group settings.
 
 EC2 Instance & Docker Commands
+
 Used to manually build and push Docker images to ECR.
+
 Example commands:
+
 •	docker build -t user-service .
+
 •	docker tag user-service:latest 03xxxxxxx.dkr.ecr.us-east-1.amazonaws.com/user-service:latest
+
 •	aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 03xxxxxxx.dkr.ecr.us-east-1.amazonaws.com
+
 •	docker push 03xxxxxxx.dkr.ecr.us-east-1.amazonaws.com/user-service:latest
 
+
 Git Commands and Notes
+
 •	Git clone
+
 •	git status
+
 •	git add .
+
 •	git commit -m "Message"
+
 •	git push origin main
